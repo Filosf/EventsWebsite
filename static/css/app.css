@@ -157,6 +157,13 @@ button {
   justify-content: flex-start;
 }
 
+@media (max-width: 900px), (orientation: portrait) {
+  .event-banner {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
 @media (max-width: 640px) {
   .event-shell {
     width: min(100% - 24px, 920px);
