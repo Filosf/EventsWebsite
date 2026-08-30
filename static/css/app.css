@@ -26,10 +26,10 @@ body {
 .event-background-image {
   display: block;
   height: auto;
-  inset-block-start: 0;
+  inset-block-end: 0;
   left: 50%;
   max-width: 100%;
-  position: fixed;
+  position: absolute;
   transform: translateX(-50%);
   width: auto;
   z-index: 1;
