@@ -20,7 +20,7 @@ body {
 
 .event-page > :not(.event-background-image) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .event-background-image {
@@ -32,7 +32,7 @@ body {
   position: fixed;
   transform: translateX(-50%);
   width: auto;
-  z-index: 0;
+  z-index: 1;
 }
 
 .event-banner {
