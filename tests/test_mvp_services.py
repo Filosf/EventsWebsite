@@ -196,6 +196,9 @@ class EventMvpTests(TestCase):
 
     def test_interface_is_localized_and_has_no_empty_attendance_choice(self):
         ru = self.client.get(reverse("events:event_page_language", kwargs={"language": "ru", "slug": self.event.slug}))
+        self.assertNotIn("email", ru.context["form"].fields)
+        self.assertNotContains(ru, 'name="email"')
+        self.assertEqual(ru.context["form"].fields["full_name"].label, "Имя и фамилия")
         self.assertContains(ru, '<select name="guest_count"')
         ru_party_sizes = list(ru.context["form"].fields["guest_count"].widget.choices)
         self.assertEqual(len(ru_party_sizes), self.event.max_guests + 1)
@@ -206,6 +209,7 @@ class EventMvpTests(TestCase):
 
         en = self.client.get(reverse("events:event_page_language", kwargs={"language": "en", "slug": self.event.slug}))
         self.assertContains(en, "Will you attend?")
+        self.assertEqual(en.context["form"].fields["full_name"].label, "First and last name")
         self.assertContains(en, "How many people will attend?")
         en_party_sizes = list(en.context["form"].fields["guest_count"].widget.choices)
         self.assertEqual(en_party_sizes[1], (1, "There will be two of us"))
@@ -215,8 +219,18 @@ class EventMvpTests(TestCase):
         he = self.client.get(reverse("events:event_page_language", kwargs={"language": "he", "slug": self.event.slug}))
         self.assertContains(he, 'dir="rtl"')
         self.assertContains(he, "האם תגיעו?")
+        self.assertEqual(he.context["form"].fields["full_name"].label, "שם פרטי ושם משפחה")
         he_party_sizes = list(he.context["form"].fields["guest_count"].widget.choices)
         self.assertEqual(he_party_sizes[0], (0, "אגיע לבד"))
+
+        self.event.require_email = True
+        self.event.save(update_fields=["require_email"])
+        email_required = self.client.get(
+            reverse("events:event_page_language", kwargs={"language": "ru", "slug": self.event.slug})
+        )
+        self.assertIn("email", email_required.context["form"].fields)
+        self.assertTrue(email_required.context["form"].fields["email"].required)
+        self.assertContains(email_required, 'name="email"')
 
     def test_unique_visitor_uses_stable_cookie(self):
         url = reverse("events:event_page_language", kwargs={"language": "ru", "slug": self.event.slug})
@@ -668,6 +682,15 @@ class EventMvpTests(TestCase):
         self.assertContains(russian_page, "/media/events/banners/russian.jpg")
         self.assertNotContains(russian_page, "/media/events/banners/english.jpg")
         self.assertContains(english_page, "/media/events/banners/english.jpg")
+
+    def test_background_image_is_rendered_as_a_separate_responsive_image(self):
+        self.event.theme.background_image = "events/backgrounds/background.jpg"
+        self.event.theme.save(update_fields=["background_image"])
+
+        page = self.client.get(reverse("events:event_page_language", kwargs={"language": "ru", "slug": self.event.slug}))
+
+        self.assertContains(page, 'class="event-background-image"')
+        self.assertContains(page, "/media/events/backgrounds/background.jpg")
 
     def test_language_can_be_disabled_without_losing_translation(self):
         data = {

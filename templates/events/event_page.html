@@ -2,7 +2,10 @@
 {% block robots %}{% if event.is_search_engine_visible %}<meta name="robots" content="index,follow">{% else %}<meta name="robots" content="noindex,nofollow">{% endif %}{% endblock %}
 {% block title %}{{ translation.title }}{% endblock %}
 {% block content %}
-<main class="event-page" style="--primary: {{ event.theme_settings.primary_color }}; --secondary: {{ event.theme_settings.secondary_color }}; --bg: {{ event.theme_settings.background_color }}; --text: {{ event.theme_settings.text_color }}; --button: {{ event.theme_settings.button_color }}; --button-text: {{ event.theme_settings.button_text_color }}; --radius: {{ event.theme_settings.border_radius }}px;{% if event.theme_settings.background_image %} --background-image: url('{{ event.theme_settings.background_image.url }}');{% endif %}">
+<main class="event-page" style="--primary: {{ event.theme_settings.primary_color }}; --secondary: {{ event.theme_settings.secondary_color }}; --bg: {{ event.theme_settings.background_color }}; --text: {{ event.theme_settings.text_color }}; --button: {{ event.theme_settings.button_color }}; --button-text: {{ event.theme_settings.button_text_color }}; --radius: {{ event.theme_settings.border_radius }}px;">
+  {% if event.theme_settings.background_image %}
+    <img class="event-background-image" src="{{ event.theme_settings.background_image.url }}" alt="">
+  {% endif %}
   {% if translation.banner_image %}
     <img class="event-banner" src="{{ translation.banner_image.url }}" alt="">
   {% endif %}

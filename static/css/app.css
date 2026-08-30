@@ -12,19 +12,36 @@ body {
 .event-page {
   min-height: 100vh;
   background: var(--bg, #f8f7f3);
-  background-image: var(--background-image, none);
-  background-attachment: fixed;
-  background-position: center;
-  background-size: cover;
   color: var(--text, #1f2933);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.event-page > :not(.event-background-image) {
+  position: relative;
+  z-index: 1;
+}
+
+.event-background-image {
+  display: block;
+  height: auto;
+  inset-block-start: 0;
+  left: 50%;
+  max-width: 100%;
+  position: fixed;
+  transform: translateX(-50%);
+  width: auto;
+  z-index: 0;
 }
 
 .event-banner {
   display: block;
-  height: clamp(240px, 33vw, 520px);
-  max-height: none;
-  width: 100%;
-  object-fit: cover;
+  height: auto;
+  margin-inline: auto;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
 }
 
 .event-shell {
@@ -155,13 +172,6 @@ button {
 
 [dir="rtl"] .language-switcher {
   justify-content: flex-start;
-}
-
-@media (max-width: 900px), (orientation: portrait) {
-  .event-banner {
-    height: auto;
-    object-fit: contain;
-  }
 }
 
 @media (max-width: 640px) {

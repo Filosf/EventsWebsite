@@ -35,7 +35,10 @@ class RegistrationForm(forms.ModelForm):
         ]
         self.fields["guest_count"].label = self.ui["guest_count"]
         self.fields["comment"].label = self.ui["comment"]
-        self.fields["email"].required = bool(event and event.require_email)
+        if event and event.require_email:
+            self.fields["email"].required = True
+        else:
+            self.fields.pop("email")
         self.fields["phone"].required = bool(event and event.require_phone)
         max_guests = event.max_guests if event else 10
         self.fields["guest_count"].widget = forms.Select(

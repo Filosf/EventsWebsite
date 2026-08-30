@@ -1,7 +1,7 @@
 INTERFACE_TEXT = {
     "ru": {
         "rsvp": "Подтверждение участия",
-        "full_name": "ФИО",
+        "full_name": "Имя и фамилия",
         "email": "Электронная почта",
         "phone": "Телефон",
         "attendance": "Вы будете присутствовать?",
@@ -21,7 +21,7 @@ INTERFACE_TEXT = {
     },
     "en": {
         "rsvp": "RSVP",
-        "full_name": "Full name",
+        "full_name": "First and last name",
         "email": "Email",
         "phone": "Phone",
         "attendance": "Will you attend?",
@@ -41,7 +41,7 @@ INTERFACE_TEXT = {
     },
     "he": {
         "rsvp": "אישור הגעה",
-        "full_name": "שם מלא",
+        "full_name": "שם פרטי ושם משפחה",
         "email": "דואר אלקטרוני",
         "phone": "טלפון",
         "attendance": "האם תגיעו?",
