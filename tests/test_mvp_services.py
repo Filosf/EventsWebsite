@@ -260,6 +260,23 @@ class EventMvpTests(TestCase):
         )
         self.assertEqual(self.client.get(url).status_code, 404)
 
+    def test_thanks_page_has_no_return_link(self):
+        registration = Registration.objects.create(
+            event=self.event,
+            full_name="Guest Name",
+            attendance_status=Registration.Attendance.ATTENDING,
+            guest_count=0,
+        )
+        url = reverse(
+            "events:registration_thanks",
+            kwargs={"language": "ru", "slug": self.event.slug, "token": registration.edit_token},
+        )
+
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'class="button-link"')
+
     def test_csv_export_neutralizes_formulas_and_has_bom(self):
         Registration.objects.create(
             event=self.event,

@@ -162,8 +162,8 @@ ul.errorlist {
 button {
   border: 0;
   border-radius: var(--radius, 8px);
-  background: var(--button, #31572c);
-  color: var(--button-text, #fff);
+  background: var(--primary, #31572c);
+  color: #fff;
   cursor: pointer;
   font: inherit;
   font-weight: 700;
